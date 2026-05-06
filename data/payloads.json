@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "description": "Payload catalog for MRMS power allocation",
+  "priority_note": "Mission priority 1 is highest importance (typically shed last); priority 4 is shed first under stress.",
+  "schedule_conventions": {
+    "minute_of_day": {
+      "valid_range_inclusive": [0, 1439],
+      "meaning": "Integer minute index within a 24-hour day: 0 = 00:00, 1439 = 23:59.",
+      "window_semantics": "Each window uses start_minute and end_minute. If start_minute <= end_minute, the payload is eligible when start_minute <= minute_of_day <= end_minute. If start_minute > end_minute, the window crosses midnight: eligible when minute_of_day >= start_minute OR minute_of_day <= end_minute."
+    }
+  },
+  "payloads": [
+    {
+      "id": "payload_a",
+      "label": "Payload A",
+      "name": "High Res Camera",
+      "power_w": 200,
+      "priority": 1,
+      "operational_constraint": "sunlight",
+      "constraint_detail": "Requires Sunlight; inactive during eclipse."
+    },
+    {
+      "id": "payload_b",
+      "label": "Payload B",
+      "name": "IoT Gateway",
+      "power_w": 50,
+      "priority": 2,
+      "operational_constraint": "always_on",
+      "constraint_detail": "Always on whenever permitted by shed policy and power budget."
+    },
+    {
+      "id": "payload_c",
+      "label": "Payload C",
+      "name": "Edge AI Processor",
+      "power_w": 100,
+      "priority": 3,
+      "operational_constraint": "eclipse",
+      "constraint_detail": "Only runs during Eclipse / shadow periods."
+    },
+    {
+      "id": "payload_d",
+      "label": "Payload D",
+      "name": "Experimental Radio",
+      "power_w": 80,
+      "priority": 4,
+      "operational_constraint": "user_defined",
+      "constraint_detail": "User-defined schedule expressed as minute-of-day windows (see schedule_conventions.minute_of_day).",
+      "schedule_time_basis": "minute_of_day",
+      "schedule_windows": []
+    }
+  ]
+}

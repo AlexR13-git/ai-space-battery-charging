@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "description": "Satellite bus physical constraints for power simulation",
+  "battery": {
+    "capacity_wh": 1000,
+    "unit": "Wh"
+  },
+  "solar": {
+    "charging_rate_w": 150,
+    "active_condition": "sunlight",
+    "notes": "Charging applies only during Sunlight orbit phases; zero net from solar during eclipse."
+  },
+  "orbit": {
+    "cycle_duration_min": 90,
+    "phases": [
+      {
+        "id": "sunlight",
+        "label": "Sunlight",
+        "duration_min": 60,
+        "solar_charging_active": true
+      },
+      {
+        "id": "eclipse",
+        "label": "Eclipse / Shadow",
+        "duration_min": 30,
+        "solar_charging_active": false
+      }
+    ]
+  }
+}
